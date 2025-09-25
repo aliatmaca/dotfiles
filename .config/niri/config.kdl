@@ -1,0 +1,237 @@
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Introduction
+
+// 2433d
+// İlk başlatılacaklar
+spawn-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP" // Ekran paylaşımı
+spawn-at-startup "dbus-update-activation-environment --systemd --all"
+spawn-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+spawn-at-startup "xwayland-satellite" // Xwayland için gerekli
+spawn-at-startup "swaybg" "-i" ".config/wp.png" "-m" "fill" // Duvar kağıdı
+spawn-at-startup "waybar" // Durum çubuğu
+spawn-at-startup "hypridle" // Ekran kilidi
+spawn-at-startup "blueman-applet" // Bluetooth arayüzü
+spawn-at-startup "udiskie" "--no-automount" "--smart-tray" // USB diskler
+spawn-at-startup "nm-applet --indicator" // Ağ yöneticisi
+spawn-at-startup "dunst" // Bildirim yöneticisi
+spawn-at-startup "valent --gapplication-service" // Telefon bağlantısı
+
+// Ortam ayarları
+environment {
+    DISPLAY ":0" // Wayland ekranı
+    QT_QPA_PLATFORM "wayland"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+// Ekran görüntüsü dizini
+screenshot-path "~/Resimler/Screenshots/%Y-%m-%d %H-%M-%S.png"
+
+// Pencere başlıkları
+prefer-no-csd
+
+// Yardım menüsü açılışta gösterilmesin
+hotkey-overlay {
+    skip-at-startup
+}
+
+// Fare imleci
+cursor {
+    xcursor-theme "Win10OS-cursors"
+    xcursor-size 36
+    hide-after-inactive-ms 10000
+}
+
+// Genel bakış ekranı
+overview {
+    zoom 0.45
+    backdrop-color "#16364d"
+    workspace-shadow {
+        softness 90
+        spread 10
+        offset x=0 y=10
+        color "#00000050"
+    }
+}
+
+// Girdi ayarları
+input {
+    keyboard { // Klavye
+        xkb {
+            layout "tr" // Türkçe Q klavye
+        }
+        numlock // Sayı kilidi varsayılan olarak açık
+    }
+    touchpad { // İZLEME DÖRTGENİ
+        tap // Dokunarak tıkla
+        natural-scroll // Doğal kaydırma
+    }
+    mouse { // Fare
+    }
+    warp-mouse-to-focus // Fare odaklandığında imleci pencereye taşı
+    disable-power-key-handling // Güç tuşuna basıldığında kapat
+    focus-follows-mouse // Fare ile odaklanma
+}
+
+// Çıktı ayarları
+
+output "eDP-1" { // Dahili ekran
+    mode "1366x768"
+    scale 1.0
+    transform "normal"
+    position x=1280 y=0
+    focus-at-startup
+    background-color "#375870"
+}
+
+output "Hewlett Packard LA1951 CNK945056H" { // Harici ekran
+    mode "1280x1024"
+    scale 1.0
+    transform "normal"
+    position x=0 y=0
+    background-color "#375870"
+}
+
+output "HDMI-A-1" { // Herhangi bir harici ekran
+    transform "normal"
+}
+
+// Pencere düzeni
+layout {
+    gaps 8 // Pencere aralıkları
+    center-focused-column "never" // Odaklanmış sütun ortalanmasın
+    always-center-single-column // Tek sütun her zaman ortalansın
+    default-column-display "normal" // Sütunlar normal görüntülensin
+    background-color "#16364d5a" // Pencere arka plan rengi
+
+    preset-column-widths { // Sütun genişlikleri
+        proportion 0.35 // Dar
+        proportion 0.5 // Orta
+        proportion 0.65 // Geniş
+    }
+
+    default-column-width { proportion 0.5; } // Varsayılan sütun genişliği
+
+    preset-window-heights { // Pencere yükseklikleri
+        proportion 0.35 // Kısa
+        proportion 0.5 // Orta
+        proportion 0.65 // Yüksek
+    }
+
+    focus-ring { // Odak göstergesi
+        width 2 // Genişlik
+        active-color "#44b1ffff" // Etkin pencere
+        inactive-color "#505050" // Etkin olmayan pencere
+        urgent-color "#9b0000" // Bak bana diyen pencere
+    }
+
+    insert-hint { // Pencere yerleştime göstergesi
+        gradient from="#3758705a" to="#16364d5a" angle=45 relative-to="workspace-view"
+    }
+
+    struts { // Pencere kenar boşlukları
+        left 8
+        right 8
+        top 2
+        bottom 2
+    }
+}
+
+// Pencere kuralları
+
+// Waydroid
+window-rule {
+    match title="Waydroid"
+    open-fullscreen true
+}
+
+// Ortala
+window-rule {
+    match app-id="galculator"
+    match app-id="valent"
+    match app-id="org.pulseaudio.pavucontrol"
+    match app-id="goodvibes"
+    match app-id="galculator"
+    match title="Bluetooth Aygıtları"
+    match title="Dosya İşlem Süreci"
+    match title="Dosyaları değiştirmeyi onayla"
+    match title="ögesini yeniden adlandır"
+    match title="HandBrake Queue"
+    match title="PeaLauncher"
+
+
+    open-floating true // Yüzer olarak aç
+}
+
+// Genel
+window-rule {
+    geometry-corner-radius 10 // Pencere köşe yuvarlama
+    clip-to-geometry true // Pencere kenarlarını kırp
+}
+
+// Kısayollar
+binds {
+    F1 { show-hotkey-overlay; } // Yardım menüsünü göster
+
+    Mod+W hotkey-overlay-title="Web Tarayıcısı" { spawn "zen-browser"; } // Web tarayıcısını aç
+    Mod+T hotkey-overlay-title="Uçbirim Öykünücüsü" { spawn "terminator"; } // Uçbirimi aç
+    Mod+E hotkey-overlay-title="Dosya Yöneticisi" { spawn "thunar"; } // Dosya yöneticisini aç
+   
+    Mod+Shift+L hotkey-overlay-title="Açık Tema" { spawn "~/.config/light.sh"; } // Açık tema
+    Mod+Shift+D hotkey-overlay-title="Koyu Tema" { spawn "~/.config/dark.sh"; } // Koyu tema
+
+    Mod+Ctrl+P hotkey-overlay-title="Dahili Ekranı Kapat" { spawn "niri" "msg" "output" "eDP-1" "off"; } // Dahili ekranı kapat
+    Mod+P hotkey-overlay-title="Dahili Ekranı Aç" { spawn "niri" "msg" "output" "eDP-1" "on"; } // Dahili ekranı aç
+
+    Mod+R { switch-preset-column-width; } // Sütun genişliğini değiştir
+    Mod+Shift+R { switch-preset-window-height; } // Pencere yüksekliğini değiştir
+    Mod+Ctrl+R { reset-window-height; } // Pencere yüksekliğini sıfırla
+    Mod+F { maximize-column; } // Sütunu büyüt
+    Mod+F11 { fullscreen-window; } // Pencereyi tam ekran yap
+    Mod+C { center-column; } // Sütunu ortala
+
+    Ctrl+Escape repeat=false { toggle-overview; } // Genel bakış ekranını aç/kapat
+    Mod+Q { close-window; } // Pencereyi kapat
+    Super+Tab { toggle-window-floating; } // Pencereyi yüzer moda al/kapat
+
+    Mod+S hotkey-overlay-title="Uygulama Listesi" { spawn "rofi" "-show" "drun" "-show-icons"; } // Uygulama başlatıcıyı aç
+    Mod+Alt+S hotkey-overlay-title="Çalıştır" { spawn "rofi" "-show" "run" "-show-icons"; } // Uygulama başlatıcıyı aç
+    Alt+F4 hotkey-overlay-title="Güç Menüsü" { spawn "rofi" "-show" "p" "-modi" "p:'rofi-power-menu'"; } // Güç menüsünü aç
+    Super+L hotkey-overlay-title="Ekranı Kilitle" { spawn "hyprlock"; } // Ekranı kilitle
+
+    Print { screenshot-screen; } // Ekran görüntüsü al
+    Ctrl+Print { screenshot-window; } // Pencere görüntüsü al
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+"; } // Sesi artır
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%-"; } // Sesi azalt
+    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; } // Sesi kapat/aç
+    XF86AudioPlay        allow-when-locked=true { spawn "playerctl" "play-pause"; } // Ortamı oynat/duraklat
+    XF86AudioNext        allow-when-locked=true { spawn "playerctl" "next"; } // Sonraki ortam
+    XF86AudioPrev        allow-when-locked=true { spawn "playerctl" "previous"; } // Önceki ortam
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; } // Parlaklığı azalt
+    XF86MonBrightnessUp  allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; } // Parlaklığı artır
+    XF86Calculator       allow-when-locked=true { spawn "galculator"; } // Hesap makinesini aç
+
+    Mod+1 { focus-workspace 1; } // 1. çalışma alanına odaklan
+    Mod+2 { focus-workspace 2; } // 2. çalışma alanına odaklan
+    Mod+3 { focus-workspace 3; } // 3. çalışma alanına odaklan
+    Mod+4 { focus-workspace 4; } // 4. çalışma alanına odaklan
+    Mod+5 { focus-workspace 5; } // 5. çalışma alanına odaklan
+    Mod+6 { focus-workspace 6; } // 6. çalışma alanına odaklan
+    Mod+7 { focus-workspace 7; } // 7. çalışma alanına odaklan
+    Mod+8 { focus-workspace 8; } // 8. çalışma alanına odaklan
+    Mod+9 { focus-workspace 9; } // 9. çalışma alanına odaklan
+    Mod+0 { focus-workspace 10; } // 10. çalışma alanına odaklan
+    Mod+Shift+1 { move-column-to-workspace 1; } // Sütunu 1. çalışma alanına taşı
+    Mod+Shift+2 { move-column-to-workspace 2; } // Sütunu 2. çalışma alanına taşı
+    Mod+Shift+3 { move-column-to-workspace 3; } // Sütunu 3. çalışma alanına taşı
+    Mod+Shift+4 { move-column-to-workspace 4; } // Sütunu 4. çalışma alanına taşı
+    Mod+Shift+5 { move-column-to-workspace 5; } // Sütunu 5. çalışma alanına taşı
+    Mod+Shift+6 { move-column-to-workspace 6; } // Sütunu 6. çalışma alanına taşı
+    Mod+Shift+7 { move-column-to-workspace 7; } // Sütunu 7. çalışma alanına taşı
+    Mod+Shift+8 { move-column-to-workspace 8; } // Sütunu 8. çalışma alanına taşı
+    Mod+Shift+9 { move-column-to-workspace 9; } // Sütunu 9. çalışma alanına taşı
+    Mod+Shift+0 { move-column-to-workspace 10; } // Sütunu 10. çalışma alanına taşı
+
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; } // Kısayolları geçici olarak devre dışı bırak
+
+    Ctrl+Alt+Delete { quit; } // Acil çıkış
+}

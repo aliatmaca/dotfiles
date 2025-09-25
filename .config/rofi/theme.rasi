@@ -1,0 +1,104 @@
+* {
+  bgmain  : #1378a3;
+  bgalt   : #1687b8;
+  textmain: #ffffff;
+  textalt : #555555;
+  bgsel   : #b7ccdd;
+  textsel : #000000;
+  accent  : #b7ccdd;
+
+  font:   "Inter Display 10";
+  background-color : transparent;
+  text-color       : @textmain;
+
+  margin  : 0;
+  padding : 0;
+  spacing : 0;
+}
+
+element-icon, element-text, scrollbar {
+  cursor: pointer;
+}
+
+window {
+  location : north;
+  width    : 320px;
+  x-offset : 0px;
+  y-offset : 8px;
+
+  background-color: @bgmain;
+  border: 1px;
+  border-color: @bgalt;
+  border-radius: 6px;
+}
+
+inputbar {
+  font     : "Inter Display 22";
+  spacing  : 8px;
+  padding  : 8px;
+  children : [ icon-search, entry ];
+  background-color: @bgalt;
+}
+
+icon-search, entry, element-icon, element-text {
+  vertical-align: 0.5;
+}
+
+icon-search {
+  expand   : false;
+  filename : "search";
+  size     : 14px;
+}
+
+entry {
+    placeholder:        "Ara";
+    placeholder-color:  @textalt;
+}
+
+message {
+    border:             2px 0 0;
+    border-color:       @bgmain;
+    background-color:   @bgmain;
+}
+
+textbox {
+  padding          : 4px 8px;
+  background-color : @bgalt;
+}
+
+listview {
+  padding      : 4px 0px;
+  lines        : 12;
+  columns      : 1;
+  scrollbar    : true;
+  fixed-height : false;
+  dynamic      : true;
+}
+
+element {
+  padding : 4px 8px;
+  spacing : 8px;
+}
+
+element normal active {
+  text-color: @accent;
+}
+
+element selected {
+  text-color       : @textsel;
+  background-color : @accent;
+}
+
+element-icon {
+  size: 0.8em;
+}
+
+element-text {
+  text-color: inherit;
+}
+
+scrollbar {
+  handle-width : 4px;
+  handle-color : @textmain;
+  padding      : 0 4px;
+}

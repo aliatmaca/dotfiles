@@ -1,0 +1,195 @@
+{
+"layer": "top",
+"position": "top",
+"mod": "dock",
+"exclusive": true,
+"passthrough": false,
+"gtk-layer-shell": true,
+"height": 22,
+"modules-left": ["niri/workspaces", "niri/window"],
+"modules-center": ["custom/media"],
+"modules-right": ["group/fetch", "pulseaudio", "battery", "clock"],
+
+"clock": {
+  "interval": 1,
+  "format": "{:%H:%M }",
+  "format-alt":"{:%a %d %b • %H:%M:%S }",
+  "tooltip-format": "<big>{:%d %B %Y %A}</big>\n<tt><small>------------------------</small></tt>\n<tt><small>{calendar}</small></tt>",
+  "calendar": {
+    "mode"          : "3month",
+    "weeks-pos"     : "left",
+    "on-scroll"     : 1,
+    "format": {
+      "months":     "<span color='#ffffff'><b>{}</b></span>",
+      "days":       "<span color='#afafaf'>{}</span>",
+      "weeks":      "<span color='#abcdef'><i>{}.</i></span>",
+      "weekdays":   "<span color='#abcdef'><b>{}</b></span>",
+      "today":      "<span color='#00a2ff'><b><i>{}</i></b></span>"
+      }
+    },
+    "actions": {
+     "on-scroll-up": "shift_up",
+     "on-scroll-down": "shift_down"
+    }
+ },
+
+"custom/media": {
+ "format": "{icon} {0} ",
+ "return-type": "json",
+ "format-icons": {
+  "Playing": "  ",
+  "Paused": "  "
+  },
+ "max-length":32,
+ "exec": "playerctl -a metadata --format '{\"text\": \"{{markup_escape(title)}}\", \"tooltip\": \"{{markup_escape(title)}} • {{markup_escape(artist)}} • {{markup_escape(album)}} • {{playerName}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
+ "on-click": "playerctl play-pause"
+}, 
+
+"niri/window": {
+ "format": "{title}",
+ "icon": true,
+ "icon-size": 16,
+ "rewrite": {
+  "(.*) — Mozilla Firefox": "$1",
+  "(.*) — Mozilla Thunderbird": "$1",
+  "(.*) — Firefox Developer Edition": "$1",
+  "(.*) — Zen Browser": "$1",
+  "(.*) - Thunar": "$1",
+  "(.*) — VMware Workstation": "$1",
+  "(.*) — Microsoft Edge Dev": "$1",
+  "(.*) - Visual Studio Code": "$1"
+  },
+ "separate-outputs": true,
+ "on-click": "rofi -show window -show-icons",
+ "max-length": 36
+},
+
+"niri/workspaces": {
+ "active-only": false,
+ "all-outputs": false,
+ "on-click": "activate",
+ "format": "{icon}",
+ "persistent_workspaces": {
+  "*": 1
+  },
+ "format-icons": {
+  "1": "A",
+  "2": "B",
+  "3": "C",
+  "4": "Ç",
+  "5": "D",
+  "6": "E",
+  "7": "F",
+  "8": "G",
+  "9": "Ğ",
+  "10": "H"
+  }
+},
+
+"group/fetch": {
+  "orientation": "inherit",
+  "drawer": {
+    "transition-duration": 500,
+    "children-class": "not-power",
+    "transition-left-to-right": false
+    },
+  "modules": [
+    "tray",
+    "memory",
+    "disk",
+    "temperature",
+    "backlight"
+  ]
+},
+
+"tray": {
+ "icon-size": 16,
+ "spacing": 8,
+ "reverse-direction": true,
+ "show-passive-items": false
+},
+
+"temperature": {
+  "thermal-zone": 2,
+  "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+  "critical-threshold": 60,
+  "format-critical": " ⚠ {temperatureC}°",
+  "format": " {temperatureC}°",
+  "tooltip-format": "Sıcaklık\nGenel: {temperatureC} °C"
+},
+
+"disk": {
+ "interval": 5,
+ "format": "  {percentage_used}",
+ "format-alt": "  {used}",
+ "tooltip-format": "Kök Dizini\nKullanılan: {used}\nToplam: {total}\n%{percentage_used}",
+ "path": "/"
+},
+
+"memory": {
+ "interval": 5,
+ "format": "  {percentage}",
+ "format-alt": "  {used:0.1f}GiB",
+ "tooltip-format": "Bellek\nKullanılan: {used:0.1f}GiB \nToplam: {total:0.1f}GiB \n%{percentage}"
+},
+
+"backlight": {
+  "device": "amdgpu_bl1",
+  "format": "{icon} {percent}",
+  "format-icons": ["", "", "", "", "", "", "", "", ""],
+  "on-scroll-up": "brightnessctl set 10%+",
+  "on-scroll-down": "brightnessctl set 10%-",
+  "tooltip-format": "Parlaklık\nDahili: %{percent}"
+  }, 
+
+"idle_inhibitor": {
+ "format": "{icon}",
+ "format-icons": {
+  "activated": " ",
+  "deactivated": " "
+  },
+ "on-click-right": "hyprlock"
+},
+
+"network": {
+ "interface": "wlp*",
+ "format-wifi": "",
+ "format-linked": "󰖪",
+ "format-alt": "  %{signalStrength}",
+ "on-click-right": "nm-connection-editor",
+ "tooltip-format": "Ağ\nBağlı: {essid}\nDahili IP: {ipaddr}",
+ "format-disconnected": "󰯡"
+},
+
+"pulseaudio": {
+ "format": "{icon} ",
+ "format-alt": "{icon}   {volume}",
+ "format-bluetooth": " {icon}",
+ "format-muted": "",
+ "format-icons": {
+  "headphone": "",
+  "headset": "",
+  "phone": "",
+  "default": ["", ""]
+  },
+ "scroll-step": 5,
+ "on-click-right": "pavucontrol",
+ "tooltip-format": "Ses\nDüzey: %{volume}\nCihaz: {desc}"
+},
+
+"battery": {
+ "interval": 5,
+ "states": {
+  "warning": 20,
+  "critical": 10
+  },
+ "format": "{icon} ",
+ "format-alt": "{icon}   {capacity}",
+ "format-icons": ["", "", "", "", ""],
+ "max-length": 25,
+ "on-scroll-up": "brightnessctl set 10%+",
+ "on-scroll-down": "brightnessctl set 10%-",
+ "tooltip-format": "Pil\nDüzey: %{capacity}\nTüketim: {power} W\nKalan süre: {time}"
+}
+
+}

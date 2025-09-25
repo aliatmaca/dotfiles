@@ -1,0 +1,27 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": null,
+  "modules": [
+    "title",
+    "datetime",
+    "break",
+    "os",
+    "kernel",
+    "de",
+    "packages",
+    "break",
+    "host",
+    "localIp",
+    "cpu",
+    "memory",
+    "break",
+    "disk",
+    "break",
+    "uptime",
+    "battery",
+    {
+      "type": "weather",
+      "timeout": 30
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+[global] # Genel ayarlar
+ monitor = 0                                # Görünecek ekran
+ follow = mouse                             # Görünecek ekran (fare etkin)
+
+ width = 320                                # Kutu şekli
+ height = 64
+ offset = (0, 8)
+ origin = top-center
+
+ font = Inter Display 10                    # Yazı tipi
+ markup = full                              # Şekilli yazı
+ format = "<i>%a</i>\n<b>%s</b>\n%b\n%p"    # Düzen: Uyg, başlık, seviye, detay
+
+ sort = yes                                 # Öneme göre sırala
+ bounce_freq = 0
+ indicate_hidden = yes                      # Toplam bildirim sayısını göster
+ alignment = left                           # Yazıyı ortala
+ vertical_alignment = center
+ show_age_threshold = 30                    # Bildirim süresini göster
+ word_wrap = yes                            # Metni kaydır
+ ignore_newline = no
+ ellipsize = middle                         # Kısaltma
+ show_indicators = yes                      # Eylemleri göster
+ 
+ corner_radius = 8                          # Kenar yuvarlatma
+ shrink = yes                               # Metne göre daralt
+ transparency = 15                          # Şeffaflık
+
+ sticky_history = yes                       # Bildirim geçmişi kaybolmasın
+ history_length = 12                        # Azami bildirim sayısı
+ show_indicators = yes                      # Bildirim komutları
+ indicate_hidden = yes                      # Gizli bildirimleri göster
+
+ notification_height = 0                            # Yükseklik
+ separator_height = 1                       # Dikey ayırıcı
+ padding = 6                                # Boşluk
+ horizontal_padding = 6
+
+ mouse_left_click = close_current           # Sol fare bildirimi kapatır
+ mouse_middle_click = do_action             # Orta fare eylemi uygular
+ mouse_right_click = context                # Sağ fare menüyü açar
+ dmenu = /usr/bin/rofi -dmenu -p Bildirimler # Bildirim geçmişi menüsü
+ browser = xdg-open                         # Varsayılan tarayıcı
+
+ icon_position = left                       # Simgeyi sola yatır
+ icon_folders = /home/user/.local/share/icons/Colloid/status/16/:/home/user/.local/share/icons/Colloid/devices/16/
+ max_icon_size=16
+
+ frame_width = 1                            # Çerçeve
+ frame_color = "#1687b8"
+
+[shortcuts] # Klavye kısayolları
+close = ctrl+2     			    # Bildirimi kapat
+close_all = ctrl+3 			    # Hepsini sil
+history = ctrl+1   			    # Geçmiş bildirimler
+context = ctrl+4   			    # Menü
+
+[urgency_low] # Önemsiz bildirim
+background = "#1378a3"
+foreground = "#999999"
+timeout = 6
+
+[urgency_normal] # Sıradan bildirim
+background = "#1378a3"
+foreground = "#ffffff"
+timeout = 6
+
+[urgency_critical] # Önemli bildirim
+background = "#A00000"
+foreground = "#ffffff"
+timeout = 18

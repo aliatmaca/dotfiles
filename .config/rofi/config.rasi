@@ -1,0 +1,24 @@
+configuration { // Yapılandırma
+ modes: "window,drun,run,ssh,combi,keys,filebrowser,recursivebrowser"; // Çalışma modları
+ 
+ location: 0; // Pencere konumu 
+
+ show-icons: true; // Simgleleri göster
+ terminal: "terminator"; // Uçbirim
+ drun-show-actions: false; // Eylemleri göster
+ hover-select: true; // Fare ile Seç
+ combi-modes: "window,ssh,drun"; // Çoklu işlem menüsü
+ steal-focus: true; // Odağı al
+
+// display-window: "Pencereler";          // Pencere başlıkları
+// display-run: "Komutlar";
+// display-ssh: "Sistemler";
+// display-drun: "Uygulamalar";
+// display-combi: "Nesneler";
+// display-filebrowser: "Dosyalar";
+// display-recursivebrowser: "Dosya Seç";
+ 
+
+
+}
+@theme "~/.config/rofi/theme.rasi"
